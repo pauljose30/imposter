@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malayalam Impostor Game</title>
+<style>
+body {
+  font-family: 'Noto Sans Malayalam', Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+}
+h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+input {
+  padding: 10px;
+  margin: 5px 0 15px 0;
+  width: 80%;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+button {
+  padding: 10px 20px;
+  margin: 10px 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.primary { background: #ff4757; color: white; }
+.secondary { background: #3742fa; color: white; }
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  background: #2f3542;
+  border-radius: 10px;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🎭 Malayalam Impostor Game</h2>
+
+  <label>Number of Players:</label><br>
+  <input type="number" id="players" min="3" max="15" value="4"><br>
+
+  <button class="primary" id="startBtn">Start Game</button>
+
+  <div class="card hidden" id="gameArea">
+    <h3 id="playerTurn"></h3>
+    <button class="secondary" id="revealBtn">Reveal</button>
+    <p id="result"></p>
+    <button class="primary hidden" id="nextBtn">Next Player</button>
+  </div>
+</div>
+
+<script>
+const words = [
+  "ആദ്യ രാത്രി","ഹണിമൂൺ","മംഗല്യം", // Wedding
+  "ബിയർ","ഡാൻസ്","ക്ലബ്",           // Party
+  "കിസ്","ക്രഷ്","സ്നേഹം",           // Flirty
+  "ചായ","സദ്യ","കാപ്പി",               // Food
+  "കടൽ","മഴ","പൂവ്",               // Nature
+  "രഹസ്യം","പ്രണയം","സസ്പെൻസ്"      // Movies
+];
+
+let currentPlayer = 1;
+let totalPlayers;
+let impostor;
+let selectedWord;
+
+// Grab elements
+const startBtn = document.getElementById('startBtn');
+const revealBtn = document.getElementById('revealBtn');
+const nextBtn = document.getElementById('nextBtn');
+const gameArea = document.getElementById('gameArea');
+const playerTurn = document.getElementById('playerTurn');
+const result = document.getElementById('result');
+
+startBtn.addEventListener('click', startGame);
+revealBtn.addEventListener('click', reveal);
+nextBtn.addEventListener('click', nextPlayer);
+
+function startGame() {
+  totalPlayers = parseInt(document.getElementById("players").value);
+
+  // Random impostor
+  impostor = Math.floor(Math.random() * totalPlayers) + 1;
+
+  // Random word
+  selectedWord = words[Math.floor(Math.random() * words.length)];
+
+  currentPlayer = 1;
+  gameArea.classList.remove("hidden");
+  result.innerText = "";
+  nextBtn.classList.add("hidden");
+  playerTurn.innerText = "Player " + currentPlayer + ", pass phone & click Reveal";
+}
+
+function reveal() {
+  if(currentPlayer === impostor) {
+    result.innerText = "😈 You are the IMPOSTOR!";
+  } else {
+    result.innerText = "📝 Word: " + selectedWord;
+  }
+  nextBtn.classList.remove("hidden");
+}
+
+function nextPlayer() {
+  currentPlayer++;
+  if(currentPlayer > totalPlayers) {
+    playerTurn.innerText = "Game Started! Discuss now 😏";
+    result.innerText = "";
+    nextBtn.classList.add("hidden");
+    return;
+  }
+
+  result.innerText = "";
+  nextBtn.classList.add("hidden");
+  playerTurn.innerText = "Player " + currentPlayer + ", pass phone & click Reveal";
+}
+</script>
+
+</body>
+</html>
